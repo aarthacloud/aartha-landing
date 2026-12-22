@@ -169,14 +169,15 @@ export const FinancialClarity: React.FC = () => {
 
         {/* Expansive Interactive SVG Chart */}
         <div className="fc-chart-stage">
-          <svg
-            viewBox={`0 0 ${CHART_W} ${CHART_H}`}
-            className="fc-svg"
-            role="img"
-            aria-label={`Interactive financial chart for ${dataset.label} showing revenue, expenses, and net cash flow`}
-            onMouseMove={handleSvgPointerMove}
-            onMouseLeave={() => setHoverIdx(null)}
-          >
+          <div className="fc-svg-scroll">
+            <svg
+              viewBox={`0 0 ${CHART_W} ${CHART_H}`}
+              className="fc-svg"
+              role="img"
+              aria-label={`Interactive financial chart for ${dataset.label} showing revenue, expenses, and net cash flow`}
+              onMouseMove={handleSvgPointerMove}
+              onMouseLeave={() => setHoverIdx(null)}
+            >
             <defs>
               <linearGradient id="fcRevArea" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="#449BFF" stopOpacity="0.28" />
@@ -299,6 +300,7 @@ export const FinancialClarity: React.FC = () => {
               </text>
             ))}
           </svg>
+          </div>
 
           {/* Contextual Scrub Readout */}
           <div className="fc-readout" aria-live="polite">

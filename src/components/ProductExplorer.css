@@ -139,16 +139,19 @@
 .exp-stage {
   position: sticky;
   top: calc(var(--nav-h) + 28px);
+  min-width: 0;
 }
 
 .exp-app-frame {
   display: grid;
-  grid-template-columns: 58px 1fr;
+  grid-template-columns: 58px minmax(0, 1fr);
   border-radius: var(--app-radius);
   overflow: hidden;
   border: 1px solid var(--border);
   background: var(--background);
   box-shadow: var(--shadow-elevated);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .exp-app-rail {
@@ -193,19 +196,23 @@
 .exp-app-body {
   padding: clamp(1.1rem, 2.4vw, 1.7rem);
   min-height: 460px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .exp-module-view {
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+  min-width: 0;
 }
 
 .exp-mod-head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
 }
 
 .exp-mod-eyebrow {
@@ -277,6 +284,9 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .exp-table {
@@ -294,12 +304,14 @@
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   background: rgba(246, 248, 251, 0.75);
+  white-space: nowrap;
 }
 
 .exp-table td {
   padding: 0.68rem 0.9rem;
   color: var(--text-primary);
   border-bottom: 1px solid var(--border);
+  white-space: nowrap;
 }
 
 .exp-table tbody tr:last-child td {
@@ -327,9 +339,10 @@
 /* Bottom Chart + Annotation */
 .exp-bottom-row {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 0.75rem;
   align-items: stretch;
+  min-width: 0;
 }
 
 .exp-chart-box {
@@ -337,6 +350,8 @@
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 0.8rem 0.95rem 0.4rem;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .exp-chart-head {
@@ -362,6 +377,7 @@
   font-weight: 500;
   color: var(--navy);
   line-height: 1.4;
+  min-width: 0;
 }
 
 .exp-ann-icon {
@@ -371,7 +387,7 @@
 
 @media (max-width: 980px) {
   .exp-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .exp-nav {
     display: none;
@@ -387,13 +403,20 @@
 
 @media (max-width: 640px) {
   .exp-app-frame {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .exp-app-rail {
     display: none;
   }
   .exp-kpi-strip,
   .exp-bottom-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .exp-table {
+    font-size: 0.76rem;
+  }
+  .exp-table th,
+  .exp-table td {
+    padding: 0.6rem 0.72rem;
   }
 }
