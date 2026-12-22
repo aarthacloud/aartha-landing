@@ -1,0 +1,110 @@
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Check, Laptop, Building2, ShieldCheck } from 'lucide-react';
+import { EDITIONS } from '../data/businessData';
+import aarthaMarkSvg from '../assets/aartha-mark.svg';
+import './EditionSelector.css';
+
+export const EditionSelector: React.FC = () => {
+  const [selectedId, setSelectedId] = useState<'desktop' | 'multi-business'>('desktop');
+  const active = EDITIONS.find((e) => e.id === selectedId) ?? EDITIONS[0];
+
+  return (
+    <section id="editions" className="ed-section" aria-labelledby="ed-heading">
+      <div className="container">
+        <div className="ed-top">
+          <div>
+            <h2 id="ed-heading" className="display-md ed-title">
+              Built for how you operate.
+            </h2>
+            <p className="lead ed-subtitle">
+              Choose the workspace structure that fits your business today.
+            </p>
+          </div>
+
+          <div className="ed-switch" role="tablist" aria-label="AARTHA editions">
+            {EDITIONS.map((ed) => {
+              const isSelected = ed.id === selectedId;
+              return (
+                <button
+                  key={ed.id}
+                  id={`ed-tab-${ed.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  className={`ed-tab ${isSelected ? 'is-active' : ''}`}
+                  onClick={() => setSelectedId(ed.id)}
+                >
+                  {isSelected && (
+                    <motion.span
+                      layoutId="ed-active-pill"
+                      className="ed-tab-pill"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    />
+                  )}
+                  <span className="ed-tab-text">{ed.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={active.id}
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -10 }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="ed-panel"
+          >
+            <div className="ed-panel-left">
+              <div className="ed-env-tag">
+                {active.id === 'desktop' ? <Laptop size={15} /> : <Building2 size={15} />}
+                <span>{active.availability}</span>
+              </div>
+              <h3 className="ed-panel-title">{active.name}</h3>
+              <p className="ed-panel-tagline">{active.tagline}</p>
+              <p className="ed-panel-summary">{active.summary}</p>
+
+              <ul className="ed-list">
+                {active.highlights.map((item) => (
+                  <li key={item}>
+                    <Check size={16} className="ed-check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="ed-panel-right">
+              <div className="ed-preview-card">
+                <div className="ed-preview-head">
+                  <img src={aarthaMarkSvg} alt="" width={26} height={26} />
+                  <div>
+                    <div className="ed-preview-name">AARTHA · {active.name}</div>
+                    <div className="ed-preview-sub">{active.environment}</div>
+                  </div>
+                  <ShieldCheck size={18} className="ed-shield" />
+                </div>
+
+                <div className="ed-preview-metrics">
+                  {active.metrics.map((m) => (
+                    <div key={m.label} className="ed-pm-cell">
+                      <span className="ed-pm-label">{m.label}</span>
+                      <span className="ed-pm-val tabular">{m.value}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="ed-note">
+                  Edition details and installer availability depend on your AARTHA release channel.
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+};

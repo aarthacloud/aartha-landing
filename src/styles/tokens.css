@@ -1,0 +1,51 @@
+/* AARTHA Business Suite — Centralized Design Tokens */
+:root {
+  /* Primary Application Colours */
+  --navy: #14243A;
+  --navy-secondary: #1D3452;
+  --primary-blue: #2874C8;
+  --soft-blue: #EDF4FD;
+  --text-primary: #203149;
+  --text-muted: #7D8A9C;
+  --border: #E7ECF2;
+  --background: #F6F8FB;
+  --white: #FFFFFF;
+  --teal: #178B79;
+  --teal-background: #E8F7F2;
+  --amber: #B77A19;
+  --amber-background: #FFF5DF;
+  --red: #C64E4E;
+  --red-background: #FFF0EF;
+
+  /* Extended Cinematic Landing Page Colours */
+  --abyss-navy: #080F1C;
+  --midnight-blue: #0D192D;
+  --electric-blue: #449BFF;
+  --arctic-blue: #B9DAFF;
+  --luminous-teal: #35D4B4;
+
+  /* Typography */
+  --font-display: 'Instrument Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry & Depth */
+  --app-radius: 15px;
+  --app-radius-sm: 10px;
+  --shadow-subtle: 0 4px 16px -4px rgba(20, 36, 58, 0.08), 0 1px 3px rgba(20, 36, 58, 0.05);
+  --shadow-elevated: 0 24px 64px -16px rgba(8, 15, 28, 0.22), 0 8px 24px -8px rgba(8, 15, 28, 0.12);
+  --shadow-cinema: 0 48px 120px -24px rgba(4, 9, 18, 0.72), 0 0 0 1px rgba(185, 218, 255, 0.14);
+
+  /* Motion Curves */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --t-micro: 200ms;
+  --t-hover: 280ms;
+  --t-ui: 520ms;
+  --t-cinema: 960ms;
+
+  /* Layout */
+  --max-w: 1360px;
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --nav-h: 68px;
+}
