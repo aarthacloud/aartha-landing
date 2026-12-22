@@ -528,6 +528,13 @@
     gap: 0.75rem;
   }
   .tx-stepper {
-    grid-template-columns: repeat(5, minmax(96px, 1fr));
+    grid-template-columns: repeat(5, minmax(88px, auto));
+    padding-right: 1.5rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 84%, transparent 100%);
+  }
+  .tx-step-btn {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
   }
 }
